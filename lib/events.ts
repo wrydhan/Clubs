@@ -66,6 +66,29 @@ export type SiteEvent = {
 
 export const eventSeeds: EventSeed[] = [
   {
+    id: "soccer-7v7-2026-12-05",
+    title: "Weekly soccer 7v7 by Clusy & Founders, Inc.!",
+    kind: "Weekly soccer",
+    location: "SFF Soccer - Mission Bay Field · 701 Mission Bay Blvd North, San Francisco",
+    venue: {
+      name: "SFF Soccer - Mission Bay Field",
+      streetAddress: "701 Mission Bay Blvd North",
+      locality: "San Francisco",
+      region: "CA",
+      postalCode: "94158",
+    },
+    rsvpUrl: "https://luma.com/e9t40pmc",
+    description:
+      "7-a-side soccer for founders and builders in SF. Come have a kickabout and get to know other people building cool stuff. Spots are limited, priority for founders and people in engineering, GTM, design and product. Free, pitch covered. All levels, no pros. Bring water, stick around for coffee/food after.",
+    facts: [
+      { label: "Format", value: "7-a-side" },
+      { label: "Time", value: "11:00 AM – 12:00 PM" },
+      { label: "Cost", value: "Free · pitch covered" },
+    ],
+    date: { year: 2026, month: 12, day: 5, hour: 11, minute: 0 },
+    endHour: 12,
+  },
+  {
     id: "hoops-3v3-2026-12-14",
     title: "3v3 Basketball Tournament",
     kind: "Tournament",
