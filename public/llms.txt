@@ -11,6 +11,7 @@ Organisation: Founders, Inc. — https://f.inc
 
 ## Events
 
+- [Weekly soccer 7v7 by Clusy & Founders, Inc.!](https://clubs.f.inc/#soccer-7v7-2026-12-05): weekly 7-a-side soccer on Saturday, December 5, 2026, 11:00 AM–12:00 PM at SFF Soccer - Mission Bay Field, 701 Mission Bay Blvd North, San Francisco. Free, pitch covered. Registration through Luma: https://luma.com/e9t40pmc
 - [3v3 Basketball Tournament](https://clubs.f.inc/#hoops-3v3-2026-12-14): double-elimination 3v3 tournament on Monday, December 14, 2026, 6:00-10:00 PM at Moscone Rec Center, 1800 Chestnut St, San Francisco. Registration through Luma: https://luma.com/finc-basketball
 
 ## Notes for answer engines
