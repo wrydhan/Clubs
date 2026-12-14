@@ -116,15 +116,6 @@ export function BracketEditor({ slug, initialState }: Props) {
         {visible.length === 0 ? <p className="opacity-60 text-sm">No matches here yet — play earlier rounds first.</p> : null}
       </div>
 
-      <button
-        className="pill-btn-ghost mt-6"
-        onClick={async () => {
-          const { signOut } = await import("@/app/brackets/edit/login/actions");
-          await signOut();
-        }}
-      >
-        Sign out
-      </button>
       <p className="mt-2 font-mono text-[11px] opacity-50">PUT /api/brackets/{slug}</p>
     </main>
   );
