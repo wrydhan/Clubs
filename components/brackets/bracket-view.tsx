@@ -8,13 +8,17 @@ import type { BracketState } from "@/lib/brackets/state";
 
 type Props = { slug: string; initialState: BracketState };
 
+const COL_W = 240;
+const CONN_W = 40;
+const CARD_H = 64;
+const HEADER_H = 36;
 
 function seedOf(name: string | null): number | null {
   if (!name) return null;
   return TEAMS.find((t) => t.name === name)?.seed ?? null;
 }
 
-function slotLabel(def: ResolvedMatch["def"], slot: Slot, byId: Record<string, ResolvedMatch>): string {
+function slotLabel(slot: Slot, byId: Record<string, ResolvedMatch>): string {
   if (slot.type === "seed") {
     const t = TEAMS.find((x) => x.seed === slot.seed);
     return t ? `[${slot.seed}] ${t.name}` : `Seed ${slot.seed}`;
@@ -37,104 +41,107 @@ function slotLabel(def: ResolvedMatch["def"], slot: Slot, byId: Record<string, R
   return slot.fallback || slot.matchId;
 }
 
-function slotIsKnown(m: ResolvedMatch, side: "A" | "B"): boolean {
-  const t = side === "A" ? m.teamA : m.teamB;
-  return !!t;
-}
-
 function ScoreBoxes({ value }: { value: number | null | undefined }) {
   return (
     <span className="flex shrink-0 items-center gap-1">
-      <span className="flex h-[18px] w-[18px] items-center justify-center rounded-[2px] border border-[#DCE7F6] text-[11px] font-semibold text-[#0B2559]">
-        {value ?? ""}
-      </span>
-      <span className="flex h-[18px] w-[18px] items-center justify-center rounded-[2px] border border-[#DCE7F6] text-[11px] text-[#64748B]">
-        {value ?? ""}
-      </span>
+      <span className="flex h-[18px] w-[18px] items-center justify-center rounded-[2px] border border-[#DCE7F6] text-[11px] font-semibold text-[#0B2559]">{value ?? ""}</span>
+      <span className="flex h-[18px] w-[18px] items-center justify-center rounded-[2px] border border-[#DCE7F6]" />
     </span>
   );
 }
 
-function MatchCard({ m, byId }: { m: ResolvedMatch; byId: Record<string, ResolvedMatch> }) {
-  const aLabel = slotLabel(m.def, m.def.slotA, byId);
-  const bLabel = slotLabel(m.def, m.def.slotB, byId);
-  const aKnown = slotIsKnown(m, "A");
-  const bKnown = slotIsKnown(m, "B");
+function MatchCard({ m, byId, fromLabel }: { m: ResolvedMatch; byId: Record<string, ResolvedMatch>; fromLabel?: string }) {
+  const aLabel = slotLabel(m.def.slotA, byId);
+  const bLabel = slotLabel(m.def.slotB, byId);
   const aWin = !!m.winner && m.teamA?.name === m.winner;
   const bWin = !!m.winner && m.teamB?.name === m.winner;
-  const scoreA = m.result?.scoreA ?? null;
-  const scoreB = m.result?.scoreB ?? null;
-  const aScore = m.result && (m.result.scoreA != null || m.result.scoreB != null) ? scoreA : null;
-  const bScore = m.result && (m.result.scoreA != null || m.result.scoreB != null) ? scoreB : null;
-
+  const hasScore = m.result && (m.result.scoreA != null || m.result.scoreB != null);
   const rowBase = "flex h-8 items-center justify-between gap-2 px-3 text-[12.5px] leading-none";
-  const nameCls = (win: boolean, known: boolean) =>
-    win ? "font-bold text-[#0B2559]" : known ? "font-medium text-[#1E293B]" : "font-normal text-[#475569]";
-
+  const nameCls = (win: boolean, known: boolean) => win ? "font-bold text-[#0B2559]" : known ? "font-medium text-[#1E293B]" : "font-normal text-[#475569]";
+  const disp = (team: { name: string } | null, label: string) => {
+    if (!team) return label;
+    const s = seedOf(team.name);
+    return s ? `[${s}] ${team.name}` : team.name;
+  };
   return (
-    <div className="flex overflow-hidden rounded-[5px] border border-[#DCE7F6] bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
-      <div className="flex w-10 shrink-0 items-center justify-center bg-[#EEF4FF] text-[11px] font-bold tracking-wide text-[#0052CC]">
-        {m.def.id}
-      </div>
-      <div className="min-w-0 flex-1 divide-y divide-[#E2E8F0]">
-        <div className={rowBase}>
-          <span className={nameCls(aWin, aKnown)}>
-            {m.teamA?.name ? `${seedOf(m.teamA.name) ? `[${seedOf(m.teamA.name)}] ` : ""}${m.teamA.name}` : aLabel}
-            {aWin ? "  ✓" : ""}
-          </span>
-          <ScoreBoxes value={aScore} />
-        </div>
-        <div className={rowBase}>
-          <span className={nameCls(bWin, bKnown)}>
-            {m.teamB?.name ? `${seedOf(m.teamB.name) ? `[${seedOf(m.teamB.name)}] ` : ""}${m.teamB.name}` : bLabel}
-            {bWin ? "  ✓" : ""}
-          </span>
-          <ScoreBoxes value={bScore} />
+    <div>
+      <div className="flex h-16 overflow-hidden rounded-[5px] border border-[#DCE7F6] bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
+        <div className="flex w-10 shrink-0 items-center justify-center bg-[#EEF4FF] text-[11px] font-bold tracking-wide text-[#0052CC]">{m.def.id}</div>
+        <div className="min-w-0 flex-1 divide-y divide-[#E2E8F0]">
+          <div className={rowBase}>
+            <span className={`truncate ${nameCls(aWin, !!m.teamA)}`}>{disp(m.teamA, aLabel)}{aWin ? "  ✓" : ""}</span>
+            <ScoreBoxes value={hasScore ? m.result?.scoreA : null} />
+          </div>
+          <div className={rowBase}>
+            <span className={`truncate ${nameCls(bWin, !!m.teamB)}`}>{disp(m.teamB, bLabel)}{bWin ? "  ✓" : ""}</span>
+            <ScoreBoxes value={hasScore ? m.result?.scoreB : null} />
+          </div>
         </div>
       </div>
+      {fromLabel ? <div className="pt-1 text-[10px] font-bold uppercase tracking-[0.08em] text-[#64748B]">{fromLabel}</div> : null}
     </div>
   );
 }
 
-function ColHeader({ label }: { label: string }) {
+type Pos = { col: number; row: number; span: number };
+type Edge = [string, string];
+
+function posXY(p: Pos, rowH: number) {
+  const x = p.col * (COL_W + CONN_W);
+  const y = p.row * rowH + (p.span * rowH - CARD_H) / 2;
+  const cy = p.row * rowH + (p.span * rowH) / 2;
+  return { x, y, cy, right: x + COL_W, left: x };
+}
+
+function BracketTree({ cols, rowH, positions, edges, byId, fromMap }: {
+  cols: string[];
+  rowH: number;
+  positions: Record<string, Pos>;
+  edges: Edge[];
+  byId: Record<string, ResolvedMatch>;
+  fromMap?: Record<string, string>;
+}) {
+  const rows = Math.max(...Object.values(positions).map((p) => p.row + p.span));
+  const totalW = cols.length * COL_W + (cols.length - 1) * CONN_W;
+  const totalH = rows * rowH;
+  const paths = edges.map(([from, to]) => {
+    const a = positions[from]; const b = positions[to];
+    if (!a || !b) return null;
+    const A = posXY(a, rowH); const B = posXY(b, rowH);
+    const midX = A.right + CONN_W / 2;
+    if (Math.abs(A.cy - B.cy) < 0.5) return `M ${A.right} ${A.cy} H ${B.left}`;
+    return `M ${A.right} ${A.cy} H ${midX} V ${B.cy} H ${B.left}`;
+  }).filter(Boolean) as string[];
+
   return (
-    <div className="pb-3 text-[11.5px] font-extrabold uppercase tracking-[0.08em] text-[#0052CC]">
-      {label}
-    </div>
-  );
-}
-
-function ConnectorPairPair({ fork }: { fork: boolean }) {
-  if (!fork) {
-    return (
-      <div className="relative flex-1">
-        <span className="absolute left-0 right-0 top-1/2 h-[2px] -translate-y-1/2 bg-[#2563EB]" />
+    <div className="relative" style={{ width: totalW, height: HEADER_H + totalH }}>
+      <div className="flex" style={{ height: HEADER_H }}>
+        {cols.map((c, i) => (
+          <div key={c} className="flex items-end pb-2 text-[11.5px] font-extrabold uppercase tracking-[0.08em] text-[#0052CC]" style={{ width: COL_W, marginRight: i < cols.length - 1 ? CONN_W : 0 }}>{c}</div>
+        ))}
       </div>
-    );
-  }
-  return (
-    <div className="relative flex-1">
-      <span className="absolute left-0 top-[25%] h-[2px] w-1/2 bg-[#2563EB]" />
-      <span className="absolute left-0 top-[75%] h-[2px] w-1/2 bg-[#2563EB]" />
-      <span className="absolute left-1/2 top-[25%] h-1/2 w-[2px] -translate-x-1/2 bg-[#2563EB]" />
-      <span className="absolute left-1/2 right-0 top-1/2 h-[2px] -translate-y-1/2 bg-[#2563EB]" />
+      <svg className="absolute left-0" style={{ top: HEADER_H, width: totalW, height: totalH }} viewBox={`0 0 ${totalW} ${totalH}`} fill="none" aria-hidden="true">
+        {paths.map((d, i) => <path key={i} d={d} stroke="#2563EB" strokeWidth="2" />)}
+      </svg>
+      <div className="absolute left-0" style={{ top: HEADER_H, width: totalW, height: totalH }}>
+        {Object.entries(positions).map(([id, p]) => {
+          const m = byId[id];
+          if (!m) return null;
+          const { x, y } = posXY(p, rowH);
+          return (
+            <div key={id} className="absolute" style={{ left: x, top: y, width: COL_W }}>
+              <MatchCard m={m} byId={byId} fromLabel={fromMap?.[id]} />
+            </div>
+          );
+        })}
+      </div>
     </div>
   );
 }
 
-function ConnectorCol({ pairs, forks }: { pairs: number; forks: boolean[] }) {
+function ChampionBlock({ label, name, top, left }: { label: string; name: string; top: number; left: number }) {
   return (
-    <div className="flex w-10 shrink-0 flex-col py-[36px]">
-      {Array.from({ length: pairs }).map((_, i) => (
-        <ConnectorPairPair key={i} fork={forks[i] ?? true} />
-      ))}
-    </div>
-  );
-}
-
-function ChampionBlock({ label, name }: { label: string; name: string }) {
-  return (
-    <div className="mt-8 border-t border-[#94A3B8] pt-3">
+    <div className="absolute border-t border-[#94A3B8] pt-3" style={{ top, left, width: COL_W }}>
       <div className="text-[15px] font-extrabold uppercase tracking-[0.06em] text-[#0052CC]">{label}</div>
       <div className="mt-1 text-[19px] font-extrabold leading-tight text-[#0B2559]">{name}</div>
     </div>
@@ -142,115 +149,48 @@ function ChampionBlock({ label, name }: { label: string; name: string }) {
 }
 
 function WinnersBracket({ byId }: { byId: Record<string, ResolvedMatch> }) {
-  const pick = (...ids: string[]) => ids.map((id) => byId[id]).filter(Boolean);
-  const r16 = pick("M1", "M2", "M3", "M4", "M5", "M6", "M7", "M8");
-  const qf = pick("QF1", "QF2", "QF3", "QF4");
-  const sf = pick("SF1", "SF2");
-  const f = pick("F");
-  const champ = f[0]?.winner ?? "Founder Hooper of All Hoopers";
-
+  const rowH = 80;
+  const positions: Record<string, Pos> = {
+    M1:{col:0,row:0,span:1}, M2:{col:0,row:1,span:1}, M3:{col:0,row:2,span:1}, M4:{col:0,row:3,span:1},
+    M5:{col:0,row:4,span:1}, M6:{col:0,row:5,span:1}, M7:{col:0,row:6,span:1}, M8:{col:0,row:7,span:1},
+    QF1:{col:2,row:0,span:2}, QF2:{col:2,row:2,span:2}, QF3:{col:2,row:4,span:2}, QF4:{col:2,row:6,span:2},
+    SF1:{col:4,row:0,span:4}, SF2:{col:4,row:4,span:4},
+    F:{col:6,row:0,span:8},
+  };
+  const edges: Edge[] = [["M1","QF1"],["M2","QF1"],["M3","QF2"],["M4","QF2"],["M5","QF3"],["M6","QF3"],["M7","QF4"],["M8","QF4"],["QF1","SF1"],["QF2","SF1"],["QF3","SF2"],["QF4","SF2"],["SF1","F"],["SF2","F"]];
+  const champ = byId["F"]?.winner ?? "Founder Hooper of All Hoopers";
+  const totalW = 4 * COL_W + 3 * CONN_W;
+  const fPos = posXY(positions.F, rowH);
   return (
-    <div>
-      <div className="flex min-w-[1080px] items-stretch">
-        <div className="flex-1">
-          <ColHeader label="Round of 16" />
-          <div className="flex flex-col justify-around gap-3">
-            {r16.map((m) => <MatchCard key={m.def.id} m={m} byId={byId} />)}
-          </div>
-        </div>
-        <ConnectorCol pairs={4} forks={[true, true, true, true]} />
-        <div className="flex-1">
-          <ColHeader label="Quarterfinals" />
-          <div className="flex flex-col justify-around gap-3">
-            {qf.map((m) => <MatchCard key={m.def.id} m={m} byId={byId} />)}
-          </div>
-        </div>
-        <ConnectorCol pairs={2} forks={[true, true]} />
-        <div className="flex-1">
-          <ColHeader label="Semifinals" />
-          <div className="flex flex-col justify-around gap-3">
-            {sf.map((m) => <MatchCard key={m.def.id} m={m} byId={byId} />)}
-          </div>
-        </div>
-        <ConnectorCol pairs={1} forks={[true]} />
-        <div className="flex-1">
-          <ColHeader label="Championship" />
-          <div className="flex flex-col justify-center">
-            {f.map((m) => <MatchCard key={m.def.id} m={m} byId={byId} />)}
-            <ChampionBlock label="Main Champion" name={champ} />
-          </div>
-        </div>
-      </div>
-      <p className="mt-3 text-[11px] text-[#64748B]">Live — refreshes every 5s. Winners&apos; losers drop into the Losers bracket below.</p>
+    <div className="relative" style={{ width: totalW }}>
+      <BracketTree cols={["Round of 16","Quarterfinals","Semifinals","Championship"]} rowH={rowH} positions={positions} edges={edges} byId={byId} />
+      <ChampionBlock label="Main Champion" name={champ} left={fPos.x} top={HEADER_H + fPos.y + CARD_H + 16} />
+      <div style={{ height: 120 }} />
+      <p className="text-[11px] text-[#64748B]">Live — refreshes every 5s. Winners losers drop into the Losers bracket below.</p>
     </div>
   );
 }
 
 function LosersBracket({ byId }: { byId: Record<string, ResolvedMatch> }) {
-  const pick = (...ids: string[]) => ids.map((id) => byId[id]).filter(Boolean);
-  const r1 = pick("L1", "L2", "L3", "L4");
-  const r2 = pick("L5", "L6", "L7", "L8");
-  const qf = pick("L9", "L10");
-  const sf = pick("L11", "L12");
-  const lf = pick("LF");
-  const champ = lf[0]?.winner ?? "Winner";
-  const fromLabel = (id: string) => {
-    const map: Record<string, string> = {
-      L5: "From QF3", L6: "From QF4", L7: "From QF1", L8: "From QF2",
-      L11: "From SF2", L12: "From SF1",
-    };
-    return map[id] ?? "";
+  const rowH = 88;
+  const positions: Record<string, Pos> = {
+    L1:{col:0,row:0,span:1}, L2:{col:0,row:1,span:1}, L3:{col:0,row:2,span:1}, L4:{col:0,row:3,span:1},
+    L5:{col:2,row:0,span:1}, L6:{col:2,row:1,span:1}, L7:{col:2,row:2,span:1}, L8:{col:2,row:3,span:1},
+    L9:{col:4,row:0,span:2}, L10:{col:4,row:2,span:2},
+    L11:{col:6,row:0,span:2}, L12:{col:6,row:2,span:2},
+    LF:{col:8,row:0,span:4},
   };
-  const WithFrom = ({ m }: { m: ResolvedMatch }) => {
-    const lbl = fromLabel(m.def.id);
-    return (
-      <div>
-        <MatchCard m={m} byId={byId} />
-        {lbl ? <div className="pt-1 text-[10px] font-bold uppercase tracking-[0.08em] text-[#64748B]">{lbl}</div> : null}
-      </div>
-    );
-  };
-
+  const edges: Edge[] = [["L1","L5"],["L2","L6"],["L3","L7"],["L4","L8"],["L5","L9"],["L6","L9"],["L7","L10"],["L8","L10"],["L9","L11"],["L10","L12"],["L11","LF"],["L12","LF"]];
+  const fromMap: Record<string, string> = { L5:"From QF3", L6:"From QF4", L7:"From QF1", L8:"From QF2", L11:"From SF2", L12:"From SF1" };
+  const champ = byId["LF"]?.winner ?? "Winner";
+  const totalW = 5 * COL_W + 4 * CONN_W;
+  const lfPos = posXY(positions.LF, rowH);
   return (
-    <div>
-      <div className="flex min-w-[1180px] items-stretch">
-        <div className="flex-1">
-          <ColHeader label="Round 1" />
-          <div className="flex flex-col justify-around gap-3">
-            {r1.map((m) => <MatchCard key={m.def.id} m={m} byId={byId} />)}
-          </div>
-        </div>
-        <ConnectorCol pairs={4} forks={[false, false, false, false]} />
-        <div className="flex-1">
-          <ColHeader label="Round 2" />
-          <div className="flex flex-col justify-around gap-3">
-            {r2.map((m) => <WithFrom key={m.def.id} m={m} />)}
-          </div>
-        </div>
-        <ConnectorCol pairs={2} forks={[true, true]} />
-        <div className="flex-1">
-          <ColHeader label="Quarterfinals" />
-          <div className="flex flex-col justify-around gap-3">
-            {qf.map((m) => <MatchCard key={m.def.id} m={m} byId={byId} />)}
-          </div>
-        </div>
-        <ConnectorCol pairs={2} forks={[false, false]} />
-        <div className="flex-1">
-          <ColHeader label="Semifinals" />
-          <div className="flex flex-col justify-around gap-3">
-            {sf.map((m) => <WithFrom key={m.def.id} m={m} />)}
-          </div>
-        </div>
-        <ConnectorCol pairs={1} forks={[true]} />
-        <div className="flex-1">
-          <ColHeader label="Losers Final" />
-          <div className="flex flex-col justify-center">
-            {lf.map((m) => <MatchCard key={m.def.id} m={m} byId={byId} />)}
-            <ChampionBlock label="Consolation Winner" name={champ} />
-          </div>
-        </div>
-      </div>
-      <p className="mt-3 text-[11px] text-[#64748B]">Second-chance bracket — losers from Winners drop in as shown.</p>
+    <div className="relative" style={{ width: totalW }}>
+      <BracketTree cols={["Round 1","Round 2","Quarterfinals","Semifinals","Losers Final"]} rowH={rowH} positions={positions} edges={edges} byId={byId} fromMap={fromMap} />
+      <ChampionBlock label="Consolation Winner" name={champ} left={lfPos.x} top={HEADER_H + lfPos.y + CARD_H + 16} />
+      <div style={{ height: 120 }} />
+      <p className="text-[11px] text-[#64748B]">Second-chance bracket — losers from Winners drop in as shown.</p>
     </div>
   );
 }
@@ -310,22 +250,18 @@ export function BracketView({ slug, initialState }: Props) {
   return (
     <main className="bg-white text-[#0F172A]">
       <div className="h-[6px] w-full bg-[#0052CC]" />
-      <div className="mx-auto w-full max-w-[1400px] px-4 py-8 sm:px-8">
+      <div className="mx-auto w-full max-w-[1440px] px-4 py-8 sm:px-8">
         <SiteHead />
 
         <section className="pt-8">
           <SectionHead tag="03 / Winners Bracket" title="Road to the championship" sub="15 teams / Main championship" />
-          <div className="overflow-x-auto pb-2">
-            <WinnersBracket byId={byId} />
-          </div>
+          <div className="overflow-x-auto pb-2"><WinnersBracket byId={byId} /></div>
           <SiteFoot pg="04 / 08" />
         </section>
 
         <section className="border-t border-[#D0D7DE] pt-8">
           <SectionHead tag="04 / Losers Bracket" title="The second-chance bracket" sub="Consolation championship" />
-          <div className="overflow-x-auto pb-2">
-            <LosersBracket byId={byId} />
-          </div>
+          <div className="overflow-x-auto pb-2"><LosersBracket byId={byId} /></div>
           <SiteFoot pg="05 / 08" />
         </section>
 
