@@ -33,12 +33,23 @@ export const ORGANIZATION = {
 /** Everything under here is private and must never be offered to a crawler. */
 export const PORTAL_DISALLOW = ["/portal", "/portal/"];
 
+/** Bracket editor is private; the public bracket is indexable. */
+export const BRACKET_EDIT_DISALLOW = ["/brackets/edit", "/brackets/edit/"];
+
 /**
  * Public, indexable routes. `clubs.f.inc` is a single-page calendar today, so
  * this is a one-line list; add a row here and the sitemap, llms.txt and any
  * breadcrumb follow. Never add a portal route.
  */
 export const publicRoutes = [
+  {
+    path: "/brackets",
+    label: "3v3 basketball brackets",
+    description:
+      "Live Winners and Losers brackets for the Founders, Inc. 3v3 basketball tournament with all 15 teams and seeds.",
+    changeFrequency: "weekly" as const,
+    priority: 0.8,
+  },
   {
     path: "/",
     label: "Events calendar",

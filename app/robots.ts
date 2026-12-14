@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { AI_CRAWLERS, PORTAL_DISALLOW } from "@/lib/seo";
+import { AI_CRAWLERS, BRACKET_EDIT_DISALLOW, PORTAL_DISALLOW } from "@/lib/seo";
 import { siteUrl } from "@/lib/site";
 
 /**
@@ -15,7 +15,7 @@ import { siteUrl } from "@/lib/site";
 export const dynamic = "force-static";
 
 export default function robots(): MetadataRoute.Robots {
-  const rule = { allow: "/", disallow: [...PORTAL_DISALLOW] };
+  const rule = { allow: "/", disallow: [...PORTAL_DISALLOW, ...BRACKET_EDIT_DISALLOW] };
 
   return {
     rules: [

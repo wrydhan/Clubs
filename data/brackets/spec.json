@@ -1,0 +1,757 @@
+{
+  "tournament": {
+    "slug": "hoops-3v3-2026-12-14",
+    "title": "Founders, Inc. 3v3 Basketball",
+    "subtitle": "Crown the Founder Hooper of All Hoopers",
+    "date": "2026-12-14",
+    "venue": "Moscone Rec Center",
+    "format": "15 teams \u00b7 Double elimination (Winners + Losers bracket)",
+    "note": "Do NOT display match start times or a timed court schedule on the bracket UI \u2014 user explicitly said: 'all i need is team names and the bracket. not the actual schedule tho yk? things might not go on time'."
+  },
+  "teams": [
+    {
+      "seed": 1,
+      "name": "Clusy",
+      "players": [
+        "Ju Lin",
+        "Fouzil Ali",
+        "Eldar Hasanov"
+      ],
+      "sub": "Sadri Dridi"
+    },
+    {
+      "seed": 2,
+      "name": "Mercury",
+      "players": [
+        "Jason Zhang",
+        "Sahaij Dosanjh",
+        "Navi Budhraja"
+      ],
+      "sub": "Preston Dimas"
+    },
+    {
+      "seed": 3,
+      "name": "Night Night",
+      "players": [
+        "Kavin Krishnasami",
+        "Param Mehta",
+        "Ayan Deka"
+      ],
+      "sub": "Rojan Karn"
+    },
+    {
+      "seed": 4,
+      "name": "Human in the Hoop",
+      "players": [
+        "Alex Carrabre",
+        "Ibrahim Ahmed",
+        "Landon Gregg"
+      ],
+      "sub": "Cris Lenta"
+    },
+    {
+      "seed": 5,
+      "name": "Bernal ballers",
+      "players": [
+        "Irfan Ahmed",
+        "Amaan Shaikh",
+        "Afraz Shaikh"
+      ],
+      "sub": "Ali Shaikh"
+    },
+    {
+      "seed": 6,
+      "name": "D^2 + 1",
+      "players": [
+        "David Alade",
+        "David Glass",
+        "Jason Whitehead"
+      ],
+      "sub": null
+    },
+    {
+      "seed": 7,
+      "name": "Golden State Wasteyutes",
+      "players": [
+        "Aadil Pickle",
+        "Krish Shah",
+        "Brett Mcgonigal"
+      ],
+      "sub": null
+    },
+    {
+      "seed": 8,
+      "name": "Tigers",
+      "players": [
+        "Maggie Wang",
+        "Eugene Choi",
+        "Muhammad Zaeem"
+      ],
+      "sub": null
+    },
+    {
+      "seed": 9,
+      "name": "Backyard Boys",
+      "players": [
+        "Ming Lin",
+        "Bahij Nemeh",
+        "Mo Alobaidi"
+      ],
+      "sub": null
+    },
+    {
+      "seed": 10,
+      "name": "miru",
+      "players": [
+        "Vedant Nair",
+        "Armel Talla",
+        "Benjamin Smidt"
+      ],
+      "sub": null
+    },
+    {
+      "seed": 11,
+      "name": "Ben Simmons",
+      "players": [
+        "Krish Iyengar",
+        "Sashank Balusu",
+        "Pranit Agrawal"
+      ],
+      "sub": null
+    },
+    {
+      "seed": 12,
+      "name": "Sudani Brothers",
+      "players": [
+        "Moneim Rahma",
+        "Mustafa Mustafa",
+        "Ameen Elsharief"
+      ],
+      "sub": null
+    },
+    {
+      "seed": 13,
+      "name": "Ammuby",
+      "players": [
+        "Subhash Ramesh",
+        "Amar Singh",
+        "Ammar Safdari"
+      ],
+      "sub": "Confirmed"
+    },
+    {
+      "seed": 14,
+      "name": "Feet First",
+      "players": [
+        "Brian Frager",
+        "Justej Singh",
+        "Arul Verma"
+      ],
+      "sub": "TBD"
+    },
+    {
+      "seed": 15,
+      "name": "hey congrats on",
+      "players": [
+        "Rob Baratta (b)",
+        "Jay Khan",
+        "Isaac"
+      ],
+      "sub": null
+    }
+  ],
+  "matches": [
+    {
+      "id": "M1",
+      "bracket": "winners",
+      "round": "Round of 16",
+      "slotA": {
+        "type": "seed",
+        "seed": 1
+      },
+      "slotB": {
+        "type": "bye",
+        "label": "BYE - no game"
+      },
+      "winnerTo": {
+        "matchId": "QF1",
+        "slot": "A"
+      },
+      "loserTo": null,
+      "autoAdvanceSeed": 1
+    },
+    {
+      "id": "M2",
+      "bracket": "winners",
+      "round": "Round of 16",
+      "slotA": {
+        "type": "seed",
+        "seed": 8
+      },
+      "slotB": {
+        "type": "seed",
+        "seed": 9
+      },
+      "winnerTo": {
+        "matchId": "QF1",
+        "slot": "B"
+      },
+      "loserTo": {
+        "matchId": "L1",
+        "slot": "A"
+      }
+    },
+    {
+      "id": "M3",
+      "bracket": "winners",
+      "round": "Round of 16",
+      "slotA": {
+        "type": "seed",
+        "seed": 5
+      },
+      "slotB": {
+        "type": "seed",
+        "seed": 12
+      },
+      "winnerTo": {
+        "matchId": "QF2",
+        "slot": "A"
+      },
+      "loserTo": {
+        "matchId": "L2",
+        "slot": "A"
+      }
+    },
+    {
+      "id": "M4",
+      "bracket": "winners",
+      "round": "Round of 16",
+      "slotA": {
+        "type": "seed",
+        "seed": 4
+      },
+      "slotB": {
+        "type": "seed",
+        "seed": 13
+      },
+      "winnerTo": {
+        "matchId": "QF2",
+        "slot": "B"
+      },
+      "loserTo": {
+        "matchId": "L2",
+        "slot": "B"
+      }
+    },
+    {
+      "id": "M5",
+      "bracket": "winners",
+      "round": "Round of 16",
+      "slotA": {
+        "type": "seed",
+        "seed": 3
+      },
+      "slotB": {
+        "type": "seed",
+        "seed": 14
+      },
+      "winnerTo": {
+        "matchId": "QF3",
+        "slot": "A"
+      },
+      "loserTo": {
+        "matchId": "L3",
+        "slot": "A"
+      }
+    },
+    {
+      "id": "M6",
+      "bracket": "winners",
+      "round": "Round of 16",
+      "slotA": {
+        "type": "seed",
+        "seed": 6
+      },
+      "slotB": {
+        "type": "seed",
+        "seed": 11
+      },
+      "winnerTo": {
+        "matchId": "QF3",
+        "slot": "B"
+      },
+      "loserTo": {
+        "matchId": "L3",
+        "slot": "B"
+      }
+    },
+    {
+      "id": "M7",
+      "bracket": "winners",
+      "round": "Round of 16",
+      "slotA": {
+        "type": "seed",
+        "seed": 7
+      },
+      "slotB": {
+        "type": "seed",
+        "seed": 10
+      },
+      "winnerTo": {
+        "matchId": "QF4",
+        "slot": "A"
+      },
+      "loserTo": {
+        "matchId": "L4",
+        "slot": "A"
+      }
+    },
+    {
+      "id": "M8",
+      "bracket": "winners",
+      "round": "Round of 16",
+      "slotA": {
+        "type": "seed",
+        "seed": 2
+      },
+      "slotB": {
+        "type": "seed",
+        "seed": 15
+      },
+      "winnerTo": {
+        "matchId": "QF4",
+        "slot": "B"
+      },
+      "loserTo": {
+        "matchId": "L4",
+        "slot": "B"
+      }
+    },
+    {
+      "id": "QF1",
+      "bracket": "winners",
+      "round": "Quarterfinals",
+      "slotA": {
+        "type": "winner",
+        "matchId": "M1",
+        "fallback": "Clusy"
+      },
+      "slotB": {
+        "type": "winner",
+        "matchId": "M2",
+        "fallback": "Winner M2"
+      },
+      "winnerTo": {
+        "matchId": "SF1",
+        "slot": "A"
+      },
+      "loserTo": {
+        "matchId": "L7",
+        "slot": "B"
+      }
+    },
+    {
+      "id": "QF2",
+      "bracket": "winners",
+      "round": "Quarterfinals",
+      "slotA": {
+        "type": "winner",
+        "matchId": "M3",
+        "fallback": "Winner M3"
+      },
+      "slotB": {
+        "type": "winner",
+        "matchId": "M4",
+        "fallback": "Winner M4"
+      },
+      "winnerTo": {
+        "matchId": "SF1",
+        "slot": "B"
+      },
+      "loserTo": {
+        "matchId": "L8",
+        "slot": "B"
+      }
+    },
+    {
+      "id": "QF3",
+      "bracket": "winners",
+      "round": "Quarterfinals",
+      "slotA": {
+        "type": "winner",
+        "matchId": "M5",
+        "fallback": "Winner M5"
+      },
+      "slotB": {
+        "type": "winner",
+        "matchId": "M6",
+        "fallback": "Winner M6"
+      },
+      "winnerTo": {
+        "matchId": "SF2",
+        "slot": "A"
+      },
+      "loserTo": {
+        "matchId": "L5",
+        "slot": "B"
+      }
+    },
+    {
+      "id": "QF4",
+      "bracket": "winners",
+      "round": "Quarterfinals",
+      "slotA": {
+        "type": "winner",
+        "matchId": "M7",
+        "fallback": "Winner M7"
+      },
+      "slotB": {
+        "type": "winner",
+        "matchId": "M8",
+        "fallback": "Winner M8"
+      },
+      "winnerTo": {
+        "matchId": "SF2",
+        "slot": "B"
+      },
+      "loserTo": {
+        "matchId": "L6",
+        "slot": "B"
+      }
+    },
+    {
+      "id": "SF1",
+      "bracket": "winners",
+      "round": "Semifinals",
+      "slotA": {
+        "type": "winner",
+        "matchId": "QF1",
+        "fallback": "Winner QF1"
+      },
+      "slotB": {
+        "type": "winner",
+        "matchId": "QF2",
+        "fallback": "Winner QF2"
+      },
+      "winnerTo": {
+        "matchId": "F",
+        "slot": "A"
+      },
+      "loserTo": {
+        "matchId": "L12",
+        "slot": "B"
+      }
+    },
+    {
+      "id": "SF2",
+      "bracket": "winners",
+      "round": "Semifinals",
+      "slotA": {
+        "type": "winner",
+        "matchId": "QF3",
+        "fallback": "Winner QF3"
+      },
+      "slotB": {
+        "type": "winner",
+        "matchId": "QF4",
+        "fallback": "Winner QF4"
+      },
+      "winnerTo": {
+        "matchId": "F",
+        "slot": "B"
+      },
+      "loserTo": {
+        "matchId": "L11",
+        "slot": "B"
+      }
+    },
+    {
+      "id": "F",
+      "bracket": "winners",
+      "round": "Championship",
+      "slotA": {
+        "type": "winner",
+        "matchId": "SF1",
+        "fallback": "Winner SF1"
+      },
+      "slotB": {
+        "type": "winner",
+        "matchId": "SF2",
+        "fallback": "Winner SF2"
+      },
+      "winnerTo": null,
+      "loserTo": null,
+      "title": "Main Champion \u00b7 Founder Hooper of All Hoopers"
+    },
+    {
+      "id": "L1",
+      "bracket": "losers",
+      "round": "Round 1",
+      "slotA": {
+        "type": "loser",
+        "matchId": "M2",
+        "fallback": "Loser M2"
+      },
+      "slotB": {
+        "type": "bye",
+        "label": "BYE - to L5"
+      },
+      "winnerTo": {
+        "matchId": "L5",
+        "slot": "A"
+      },
+      "loserTo": null,
+      "autoAdvanceFrom": {
+        "type": "loser",
+        "matchId": "M2"
+      }
+    },
+    {
+      "id": "L2",
+      "bracket": "losers",
+      "round": "Round 1",
+      "slotA": {
+        "type": "loser",
+        "matchId": "M3",
+        "fallback": "Loser M3"
+      },
+      "slotB": {
+        "type": "loser",
+        "matchId": "M4",
+        "fallback": "Loser M4"
+      },
+      "winnerTo": {
+        "matchId": "L6",
+        "slot": "A"
+      },
+      "loserTo": null
+    },
+    {
+      "id": "L3",
+      "bracket": "losers",
+      "round": "Round 1",
+      "slotA": {
+        "type": "loser",
+        "matchId": "M5",
+        "fallback": "Loser M5"
+      },
+      "slotB": {
+        "type": "loser",
+        "matchId": "M6",
+        "fallback": "Loser M6"
+      },
+      "winnerTo": {
+        "matchId": "L7",
+        "slot": "A"
+      },
+      "loserTo": null
+    },
+    {
+      "id": "L4",
+      "bracket": "losers",
+      "round": "Round 1",
+      "slotA": {
+        "type": "loser",
+        "matchId": "M7",
+        "fallback": "Loser M7"
+      },
+      "slotB": {
+        "type": "loser",
+        "matchId": "M8",
+        "fallback": "Loser M8"
+      },
+      "winnerTo": {
+        "matchId": "L8",
+        "slot": "A"
+      },
+      "loserTo": null
+    },
+    {
+      "id": "L5",
+      "bracket": "losers",
+      "round": "Round 2",
+      "slotA": {
+        "type": "winner",
+        "matchId": "L1",
+        "fallback": "Loser M2"
+      },
+      "slotB": {
+        "type": "loser",
+        "matchId": "QF3",
+        "fallback": "Loser QF3"
+      },
+      "winnerTo": {
+        "matchId": "L9",
+        "slot": "A"
+      },
+      "loserTo": null
+    },
+    {
+      "id": "L6",
+      "bracket": "losers",
+      "round": "Round 2",
+      "slotA": {
+        "type": "winner",
+        "matchId": "L2",
+        "fallback": "Winner L2"
+      },
+      "slotB": {
+        "type": "loser",
+        "matchId": "QF4",
+        "fallback": "Loser QF4"
+      },
+      "winnerTo": {
+        "matchId": "L9",
+        "slot": "B"
+      },
+      "loserTo": null
+    },
+    {
+      "id": "L7",
+      "bracket": "losers",
+      "round": "Round 2",
+      "slotA": {
+        "type": "winner",
+        "matchId": "L3",
+        "fallback": "Winner L3"
+      },
+      "slotB": {
+        "type": "loser",
+        "matchId": "QF1",
+        "fallback": "Loser QF1"
+      },
+      "winnerTo": {
+        "matchId": "L10",
+        "slot": "A"
+      },
+      "loserTo": null
+    },
+    {
+      "id": "L8",
+      "bracket": "losers",
+      "round": "Round 2",
+      "slotA": {
+        "type": "winner",
+        "matchId": "L4",
+        "fallback": "Winner L4"
+      },
+      "slotB": {
+        "type": "loser",
+        "matchId": "QF2",
+        "fallback": "Loser QF2"
+      },
+      "winnerTo": {
+        "matchId": "L10",
+        "slot": "B"
+      },
+      "loserTo": null
+    },
+    {
+      "id": "L9",
+      "bracket": "losers",
+      "round": "Quarterfinals",
+      "slotA": {
+        "type": "winner",
+        "matchId": "L5",
+        "fallback": "Winner L5"
+      },
+      "slotB": {
+        "type": "winner",
+        "matchId": "L6",
+        "fallback": "Winner L6"
+      },
+      "winnerTo": {
+        "matchId": "L11",
+        "slot": "A"
+      },
+      "loserTo": null
+    },
+    {
+      "id": "L10",
+      "bracket": "losers",
+      "round": "Quarterfinals",
+      "slotA": {
+        "type": "winner",
+        "matchId": "L7",
+        "fallback": "Winner L7"
+      },
+      "slotB": {
+        "type": "winner",
+        "matchId": "L8",
+        "fallback": "Winner L8"
+      },
+      "winnerTo": {
+        "matchId": "L12",
+        "slot": "A"
+      },
+      "loserTo": null
+    },
+    {
+      "id": "L11",
+      "bracket": "losers",
+      "round": "Semifinals",
+      "slotA": {
+        "type": "winner",
+        "matchId": "L9",
+        "fallback": "Winner L9"
+      },
+      "slotB": {
+        "type": "loser",
+        "matchId": "SF2",
+        "fallback": "Loser SF2"
+      },
+      "winnerTo": {
+        "matchId": "LF",
+        "slot": "A"
+      },
+      "loserTo": null
+    },
+    {
+      "id": "L12",
+      "bracket": "losers",
+      "round": "Semifinals",
+      "slotA": {
+        "type": "winner",
+        "matchId": "L10",
+        "fallback": "Winner L10"
+      },
+      "slotB": {
+        "type": "loser",
+        "matchId": "SF1",
+        "fallback": "Loser SF1"
+      },
+      "winnerTo": {
+        "matchId": "LF",
+        "slot": "B"
+      },
+      "loserTo": null
+    },
+    {
+      "id": "LF",
+      "bracket": "losers",
+      "round": "Losers Final",
+      "slotA": {
+        "type": "winner",
+        "matchId": "L11",
+        "fallback": "Winner L11"
+      },
+      "slotB": {
+        "type": "winner",
+        "matchId": "L12",
+        "fallback": "Winner L12"
+      },
+      "winnerTo": null,
+      "loserTo": null,
+      "title": "Consolation Winner"
+    }
+  ],
+  "rulesSummary": {
+    "earlyRounds": "10 min running clock or first to 15 (M1-M8, QF1-QF4, L1-L10)",
+    "finalsRounds": "20 min running clock or first to 21 (SF1, SF2, L11, L12, LF, F)",
+    "scoring": "1 pt inside arc, 2 pts behind arc. Shoot a 3-pointer for starting possession.",
+    "possession": "Winners' ball. Clear behind arc on defensive rebound or steal.",
+    "fouls": "Call your own fouls (court monitor settles disputes). No free throws; foul resets possession. Intentional/flagrant = 1 pt + ball.",
+    "timeouts": "Two 15-sec timeouts per team (none in last 2 min). Clock runs continuously.",
+    "overtime": "2-min running clock or win by 2 points (first to 2-pt lead wins immediately; otherwise leader at 0:00 wins)."
+  }
+}
